@@ -1,14 +1,6 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <script>
-      document.documentElement.classList.add("preloading");
-      setTimeout(function () {
-        document.documentElement.classList.remove("preloading");
-        var p = document.getElementById("preloader");
-        if (p) p.classList.add("is-done");
-      }, 8000);
-    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#050507" />
@@ -37,28 +29,7 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="preloader" id="preloader" aria-hidden="true">
-      <div class="preloader-top">
-        <span class="preloader-brand">Notchly</span>
-        <span class="preloader-meta">The Dynamic Island for Windows</span>
-      </div>
-      <div class="preloader-center">
-        <div class="preloader-notch">
-          <span class="idle-orb"></span>
-          <span class="idle-wave"><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="idle-dot"></span>
-        </div>
-        <p class="preloader-label">Preparing the top edge</p>
-      </div>
-      <div class="preloader-bottom">
-        <span class="preloader-version">v1.3.1 · GPL-3.0</span>
-        <span class="preloader-count"><span id="preloader-percent">0</span><i>%</i></span>
-      </div>
-      <div class="preloader-line"><span id="preloader-fill"></span></div>
-    </div>
-
     <div class="grain" aria-hidden="true"></div>
-    <div class="cursor-glow" aria-hidden="true"></div>
 
     <header class="site-header" id="site-header">
       <div class="header-inner">
@@ -70,7 +41,6 @@
         <nav class="primary-nav" aria-label="Primary">
           <a href="#interface">Interface</a>
           <a href="#features">Features</a>
-          <a href="#download">Download</a>
           <a href="https://github.com/DragAditya/Notchly" target="_blank" rel="noreferrer">GitHub</a>
         </nav>
         <a class="button button-small header-cta" href="#download">
@@ -78,16 +48,13 @@
           <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
       </div>
+      <span class="header-progress" aria-hidden="true"><span id="header-progress-fill"></span></span>
     </header>
 
     <main id="main">
             <section class="hero" id="top" data-chapter="Overview">
         <div class="hero-scene" aria-hidden="true">
           <div class="hero-wallpaper"></div>
-          <div class="hero-orb hero-orb-a"></div>
-          <div class="hero-orb hero-orb-b"></div>
-          <div class="hero-beam"></div>
-          <div class="hero-glass"></div>
           <div class="hero-vignette"></div>
           <div class="hero-screen-edge"></div>
 
@@ -310,18 +277,9 @@
           </div>
         </div>
       </section>
-      </div>
 
       <section class="tour" id="tour" data-chapter="Interface" data-state="music">
         <div class="tour-pin">
-          <div class="tour-bg" aria-hidden="true">
-            <div class="tour-glow tour-glow-music"></div>
-            <div class="tour-glow tour-glow-agents"></div>
-            <div class="tour-glow tour-glow-screenshot"></div>
-            <div class="tour-glow tour-glow-shelf"></div>
-            <div class="tour-grid"></div>
-          </div>
-
           <div class="tour-inner">
             <div class="tour-head">
               <p class="eyebrow"><span class="status-dot"></span> The interface, in four states</p>
@@ -575,10 +533,10 @@
               <p>Volume, brightness, Bluetooth, charging, battery and power mode — without a single pop-up.</p>
             </div>
             <div class="activity-chips" aria-hidden="true">
-              <span class="activity-chip"><span class="activity-icon">◐</span><span class="activity-bar"><i style="width: 68%"></i></span><span>Volume</span></span>
-              <span class="activity-chip"><span class="activity-icon">☀</span><span class="activity-bar"><i style="width: 42%"></i></span><span>Brightness</span></span>
-              <span class="activity-chip"><span class="activity-icon">◈</span><span class="activity-bar"><i style="width: 86%"></i></span><span>Battery</span></span>
-              <span class="activity-chip"><span class="activity-icon">⌁</span><span class="activity-bar"><i style="width: 54%"></i></span><span>Bluetooth</span></span>
+              <span class="activity-chip"><span class="activity-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5h2l3-2.5v8L5 9.5H3v-3Z" /><path d="M10.5 5.5a3.4 3.4 0 0 1 0 5" /></svg></span><span class="activity-bar"><i style="width: 68%"></i></span><span>Volume</span></span>
+              <span class="activity-chip"><span class="activity-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2.2" /><path d="M8 2.5v1.2M8 12.3v1.2M2.5 8h1.2M12.3 8h1.2M4.1 4.1l.9.9M11 11l.9.9M11.9 4.1l-.9.9M5 11l-.9.9" /></svg></span><span class="activity-bar"><i style="width: 42%"></i></span><span>Brightness</span></span>
+              <span class="activity-chip"><span class="activity-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4.5" width="9" height="7" rx="2" /><path d="M13.5 7v2" /><path d="M5 7.5v2M7.5 7.5v2" /></svg></span><span class="activity-bar"><i style="width: 86%"></i></span><span>Battery</span></span>
+              <span class="activity-chip"><span class="activity-icon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M11.5 5 8 8l3.5 3M4.5 5 8 8l-3.5 3" /></svg></span><span class="activity-bar"><i style="width: 54%"></i></span><span>Bluetooth</span></span>
             </div>
           </article>
 
@@ -606,32 +564,6 @@
               <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>
             </div>
           </article>
-        </div>
-      </section>
-
-      <div class="marquee-clip">
-      <section class="marquee-band" aria-hidden="true">
-        <div class="marquee-track">
-          <div class="marquee-group">
-            <span class="marquee-fill">Music</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">AI agents</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Screenshots</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Shelf</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Live activities</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Notch lock</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Gemini</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Clipboard</span><span class="marquee-dot"></span>
-          </div>
-          <div class="marquee-group">
-            <span class="marquee-fill">Music</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">AI agents</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Screenshots</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Shelf</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Live activities</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Notch lock</span><span class="marquee-dot"></span>
-            <span class="marquee-fill">Gemini</span><span class="marquee-dot"></span>
-            <span class="marquee-outline">Clipboard</span><span class="marquee-dot"></span>
-          </div>
         </div>
       </section>
 
@@ -770,12 +702,23 @@
       <section class="download" id="download" data-chapter="Download">
         <div class="download-inner">
           <div class="download-head">
-            <div class="section-kicker"><span class="kicker-index">06</span><span>Download</span></div>
-            <h2 class="reveal-lines">
-              <span class="line"><span>Take the</span></span>
-              <span class="line"><span class="serif">top edge.</span></span>
-            </h2>
-            <p class="reveal">Free and open source. Windows 10 and 11. No account required.</p>
+            <div class="download-head-copy">
+              <div class="section-kicker"><span class="kicker-index">06</span><span>Download</span></div>
+              <h2 class="reveal-lines">
+                <span class="line"><span>Take the</span></span>
+                <span class="line"><span class="serif">top edge.</span></span>
+              </h2>
+              <p class="reveal">Free and open source. Windows 10 and 11. No account required.</p>
+            </div>
+            <div class="download-spec reveal">
+              <dl class="spec-list">
+                <div><dt>Platform</dt><dd>Windows 10 / 11</dd></div>
+                <div><dt>Install</dt><dd>Per-user, no admin</dd></div>
+                <div><dt>Accounts</dt><dd>0</dd></div>
+                <div><dt>Telemetry</dt><dd>None</dd></div>
+                <div><dt>License</dt><dd>GPL-3.0</dd></div>
+              </dl>
+            </div>
           </div>
 
           <div class="download-grid reveal">
@@ -855,12 +798,6 @@ scoop install notchly/notchly</code></pre>
         </div>
       </div>
     </footer>
-
-    <div class="status-bar" aria-label="Page status">
-      <div class="status-left"><span class="status-mark" aria-hidden="true"></span><span>Notchly</span><span class="status-version">v1.3.1</span></div>
-      <div class="status-center"><span id="status-chapter">Overview</span><span class="status-progress"><span id="status-progress-fill"></span></span></div>
-      <a class="status-download" href="#download">Download <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
-    </div>
 
     <script type="module" src="/src/main.js"></script>
   </body>
